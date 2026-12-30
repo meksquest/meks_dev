@@ -356,9 +356,19 @@ defmodule MeksDevWeb.PortfolioLive do
             <p class="text-journal-gray leading-relaxed mb-4">
               I’m an artist-engineer crafting intentional systems with care and curiosity.
             </p>
+            <p class="text-journal-gray leading-relaxed mb-4">
+              As a full-stack software engineer at GridPoint, I build real-time
+              web applications that help people work with complex equipment. I
+              enjoy untangling ambiguous requirements, sketching interfaces,
+              and building and testing the systems behind them. My roots are in
+              Elixir, Phoenix, and LiveView, and I also work with JavaScript,
+              TypeScript, React, and React Native.
+            </p>
+            <p class="text-journal-gray leading-relaxed mb-4">
+              I’ve spoken across the US and Europe about user experience, data
+              visualization, mentorship, and resilience.
+            </p>
             <p class="text-journal-gray leading-relaxed">
-              I’ve presented at several Elixir conferences, where I share my
-              learnings from software engineering.
               I write to explore, speak to connect, and build to create space
               for others, and for myself.
             </p>
