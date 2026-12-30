@@ -1,6 +1,9 @@
 defmodule MeksDevWeb.PortfolioLive do
   use MeksDevWeb, :live_view
 
+  alias MeksDev.Blogs
+
+  @featured_post_slug "the-theatre-of-pull-requests-and-code-review"
   @page_description "Meks McClure (they/them) is a software engineer, technical speaker, and artist, " <>
                       "dancing between ink and sparkles, crafting spells with intention."
 
@@ -9,6 +12,7 @@ defmodule MeksDevWeb.PortfolioLive do
      assign(socket,
        page_title: "Meks McClure · meks.quest",
        page_description: @page_description,
+       featured_post: Blogs.get_post_by_slug!(@featured_post_slug),
        active_section: "hero",
        mobile_menu_open: false,
        dino_speech_visible: false
@@ -62,7 +66,7 @@ defmodule MeksDevWeb.PortfolioLive do
       <.about_section dino_speech_visible={@dino_speech_visible} />
       
     <!-- Writing Section -->
-      <.writing_section />
+      <.writing_section featured_post={@featured_post} />
       
     <!-- Speaking Section -->
       <.speaking_section />
@@ -390,6 +394,8 @@ defmodule MeksDevWeb.PortfolioLive do
     """
   end
 
+  attr :featured_post, :map, required: true
+
   defp writing_section(assigns) do
     ~H"""
     <section id="writing" class="py-20 px-4 relative">
@@ -397,11 +403,22 @@ defmodule MeksDevWeb.PortfolioLive do
       <div class="max-w-4xl mx-auto relative z-10">
         <.section_header title="writing" />
 
+        <.content_card class="mb-8">
+          <p class="handwritten text-lg text-journal-gray mb-2">Featured</p>
+          <h3 class="handwritten-bold text-2xl md:text-3xl text-journal-charcoal mb-4">
+            {@featured_post.title}
+          </h3>
+          <p class="text-journal-gray mb-4">{@featured_post.description}</p>
+          <.styled_link href={~p"/blogs/#{@featured_post.slug}"} class="text-sm">
+            Read the post →
+          </.styled_link>
+        </.content_card>
+
         <div class="grid md:grid-cols-2 gap-8 mb-8">
           <.content_card class="p-6">
             <h3 class="handwritten text-xl text-journal-charcoal mb-4">Technical Deep Dives</h3>
             <p class="text-journal-gray text-sm mb-4">
-              In-depth explorations of Elixir, Phoenix, and LiveView concepts
+              Notes on code review, collaboration, and the craft of building software.
             </p>
             <.styled_link href={~p"/blogs/?tags[]=technical"} class="text-sm">
               Technical Writing →
@@ -522,11 +539,11 @@ defmodule MeksDevWeb.PortfolioLive do
 
         <div class="grid md:grid-cols-2 gap-12 mb-12">
           <.project_card
-            title="Bookshelf"
-            description="Demo project for Phoenix LiveView and Tailwind conference talk."
+            title="The Bookshelf"
+            description="A virtual library of all the books you want to keep tabs on, those sneaky buggers tend to run off in search of adventure. Built as the demo for my ElixirConf EU 2024 talk on engaging your users with LiveView and Tailwind CSS."
             image_src={~p"/images/projects/bookshelf-screenshot.png"}
             image_alt="Bookshelf book management system screenshot"
-            tech_stack={["Elixir", "Phoenix", "LiveView"]}
+            tech_stack={["Elixir", "Phoenix", "LiveView", "Tailwind CSS"]}
             links={[
               {"GitHub", "https://github.com/meksquest/bookshelf"},
               {"Live", "https://bookshelf-meks.fly.dev/"}

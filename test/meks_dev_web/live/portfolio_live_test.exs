@@ -29,6 +29,13 @@ defmodule MeksDevWeb.PortfolioLiveTest do
     end
   end
 
+  test "features the code review post", %{conn: conn, document: document} do
+    path = "/blogs/the-theatre-of-pull-requests-and-code-review"
+
+    assert path in (document |> Floki.find("#writing a") |> Floki.attribute("href"))
+    assert conn |> get(path) |> html_response(200) =~ "Saša Jurić"
+  end
+
   test "links to both recordings of The Roots of Resiliency", %{document: document} do
     links = document |> Floki.find("#speaking a") |> Floki.attribute("href")
 
