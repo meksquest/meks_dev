@@ -7,6 +7,13 @@
     <.live_title default="meks.quest">
       {assigns[:page_title]}
     </.live_title>
+    <%= if description = assigns[:page_description] do %>
+      <meta name="description" content={description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="meks.quest" />
+      <meta property="og:title" content={assigns[:page_title]} />
+      <meta property="og:description" content={description} />
+    <% end %>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

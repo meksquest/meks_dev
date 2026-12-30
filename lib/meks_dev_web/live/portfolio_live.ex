@@ -1,9 +1,22 @@
 defmodule MeksDevWeb.PortfolioLive do
   use MeksDevWeb, :live_view
 
+  alias MeksDev.Blogs
+
+  @featured_post_slug "the-theatre-of-pull-requests-and-code-review"
+  @page_description "Meks McClure (they/them) is a software engineer, technical speaker, and artist, " <>
+                      "dancing between ink and sparkles, crafting spells with intention."
+
   def mount(_params, _session, socket) do
     {:ok,
-     assign(socket, active_section: "hero", mobile_menu_open: false, dino_speech_visible: false)}
+     assign(socket,
+       page_title: "Meks McClure · meks.quest",
+       page_description: @page_description,
+       featured_post: Blogs.get_post_by_slug!(@featured_post_slug),
+       active_section: "hero",
+       mobile_menu_open: false,
+       dino_speech_visible: false
+     )}
   end
 
   def handle_event("navigate_to_section", %{"section" => section}, socket) do
@@ -53,7 +66,7 @@ defmodule MeksDevWeb.PortfolioLive do
       <.about_section dino_speech_visible={@dino_speech_visible} />
       
     <!-- Writing Section -->
-      <.writing_section />
+      <.writing_section featured_post={@featured_post} />
       
     <!-- Speaking Section -->
       <.speaking_section />
@@ -300,9 +313,12 @@ defmodule MeksDevWeb.PortfolioLive do
         <h1 class="handwritten-bold text-7xl md:text-9xl text-journal-charcoal mb-8 text-write">
           meks.quest
         </h1>
-        <h2 class="text-3xl md:text-4xl text-journal-charcoal mb-8 text-write">
-          (they/them)
+        <h2 class="text-3xl md:text-4xl text-journal-charcoal mb-3 text-write">
+          Meks McClure <span class="whitespace-nowrap">(they/them)</span>
         </h2>
+        <p class="text-base sm:text-lg md:text-xl text-journal-charcoal mb-8 text-write">
+          Software engineer · Technical speaker · Artist
+        </p>
         <p class="text-xl md:text-2xl text-journal-charcoal max-w-2xl mx-auto leading-relaxed text-write mb-8">
           Artist-engineer dancing between ink and sparkles, crafting spells with intention.
         </p>
@@ -314,7 +330,7 @@ defmodule MeksDevWeb.PortfolioLive do
           <.contact_link href="https://github.com/meksquest" icon="🐙" text="GitHub" />
         </div>
       </div>
-      <.crow_sprite class="absolute z-0 opacity-40 -bottom-16 right-0 md:right-28 lg:right-56 lg:bottom-0 lg:opacity-80 w-32 md:w-56 lg:w-72" />
+      <.crow_sprite class="absolute z-0 opacity-40 -bottom-16 right-0 md:right-28 lg:right-56 lg:bottom-0 lg:opacity-80 w-32 md:w-56 2xl:w-72" />
     </section>
     """
   end
@@ -344,9 +360,19 @@ defmodule MeksDevWeb.PortfolioLive do
             <p class="text-journal-gray leading-relaxed mb-4">
               I’m an artist-engineer crafting intentional systems with care and curiosity.
             </p>
+            <p class="text-journal-gray leading-relaxed mb-4">
+              As a full-stack software engineer at GridPoint, I build real-time
+              web applications that help people work with complex equipment. I
+              enjoy untangling ambiguous requirements, sketching interfaces,
+              and building and testing the systems behind them. My roots are in
+              Elixir, Phoenix, and LiveView, and I also work with JavaScript,
+              TypeScript, React, and React Native.
+            </p>
+            <p class="text-journal-gray leading-relaxed mb-4">
+              I’ve spoken across the US and Europe about user experience, data
+              visualization, mentorship, and resilience.
+            </p>
             <p class="text-journal-gray leading-relaxed">
-              I’ve presented at several Elixir conferences, where I share my
-              learnings from software engineering.
               I write to explore, speak to connect, and build to create space
               for others, and for myself.
             </p>
@@ -368,6 +394,8 @@ defmodule MeksDevWeb.PortfolioLive do
     """
   end
 
+  attr :featured_post, :map, required: true
+
   defp writing_section(assigns) do
     ~H"""
     <section id="writing" class="py-20 px-4 relative">
@@ -375,11 +403,22 @@ defmodule MeksDevWeb.PortfolioLive do
       <div class="max-w-4xl mx-auto relative z-10">
         <.section_header title="writing" />
 
+        <.content_card class="mb-8">
+          <p class="handwritten text-lg text-journal-gray mb-2">Featured</p>
+          <h3 class="handwritten-bold text-2xl md:text-3xl text-journal-charcoal mb-4">
+            {@featured_post.title}
+          </h3>
+          <p class="text-journal-gray mb-4">{@featured_post.description}</p>
+          <.styled_link href={~p"/blogs/#{@featured_post.slug}"} class="text-sm">
+            Read the post →
+          </.styled_link>
+        </.content_card>
+
         <div class="grid md:grid-cols-2 gap-8 mb-8">
           <.content_card class="p-6">
             <h3 class="handwritten text-xl text-journal-charcoal mb-4">Technical Deep Dives</h3>
             <p class="text-journal-gray text-sm mb-4">
-              In-depth explorations of Elixir, Phoenix, and LiveView concepts
+              Notes on code review, collaboration, and the craft of building software.
             </p>
             <.styled_link href={~p"/blogs/?tags[]=technical"} class="text-sm">
               Technical Writing →
@@ -422,8 +461,8 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Code BEAM Europe Nov 5-6, 2025"
             title="The Roots of Resiliency"
             location="Berlin, Germany"
-            announcement_link=""
-            coming_soon?={true}
+            abstract="How rebuilding the same multi-step form again and again became a lesson in resilience: treating rework as growth, deleting code boldly, and drawing strength from community."
+            video_link="https://www.youtube.com/watch?v=dPG9PpM7nT0"
             image_src={~p"/images/speaking/code_beam_europe_2025.jpeg"}
             image_alt="Code BEAM Europe 2025 speaker announcement featuring Meks McClure"
           />
@@ -432,14 +471,15 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Goatmire Sept 10-12, 2025"
             title="The Roots of Resiliency"
             location="Varberg, Sweden"
-            announcement_link="https://goatmire.com/talk/resiliency-on-designing-adaptable-code-and-becoming-a-flexible-engineer"
-            coming_soon?={true}
+            abstract="What to do when the requirements change on a feature you were proud of, and how to bend without breaking the next time they shift."
+            video_link="https://goatmire.bold.video/v/ywzpw"
           />
 
           <.speaking_card
             conf="ElixirConf EU 2025"
             title="LT: Resilient Code, Resilient Engineer: Lessons from Changing Requirements"
             location="Krakow, Poland"
+            abstract="A lightning talk on what changing requirements can teach us about writing adaptable code and becoming more resilient engineers."
             video_link="https://www.youtube.com/watch?v=n2RQtPyCJt8"
           />
 
@@ -447,6 +487,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf EU 2024"
             title="The Bookshelf: Engage Your Users with LiveView and Tailwind CSS"
             location="Lisbon, Portugal"
+            abstract="What Tailwind CSS is, why it works so well with LiveView, and how to grow a simple table into an interface people enjoy using."
             video_link="https://www.youtube.com/watch?v=lGfVYDyIY5c"
             slides_link="https://github.com/MMcClure11/bookshelf/files/15010688/The.Bookshelf.-.Meks.McClure.pdf"
             image_src={~p"/images/speaking/elixir_conf_eu_2024.jpg"}
@@ -457,6 +498,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf US 2023"
             title="SVG Island: Building your own charts in LiveView"
             location="Orlando, Florida, USA"
+            abstract="How two GridPoint engineers built interactive, customer-facing charts from hand-rolled SVGs and LiveView, with no custom JavaScript."
             video_link="https://www.youtube.com/watch?v=YDYF8oAC2nE"
             image_src={~p"/images/speaking/elixir_conf_us_2023.jpg"}
             image_alt="ElixirConf US 2023 speaker announcement featuring Meks McClure"
@@ -466,6 +508,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf US 2022"
             title="How to Grow Your Own Juniors: A Guide to Mentoring in an Elixir Environment"
             location="Aurora, Colorado, USA"
+            abstract="Two junior developers share how they learned Elixir and LiveView in their first development jobs, and how to structure mentorship from the first week through the first year."
             video_link="https://www.youtube.com/watch?v=NjFI46Yc2Sc"
             slides_link="https://speakerdeck.com/nkyllonen/how-to-grow-your-own-juniors-a-guide-to-mentoring-in-an-elixir-environment"
             image_src={~p"/images/speaking/elixir_conf_us_2022.jpg"}
@@ -476,6 +519,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Elixir Wizards 2022"
             title="Meks McClure on Communication, Diversity, & Ergonomics"
             location="Remote"
+            abstract="A podcast conversation about coming to software from biology and philosophy, communicating well at work, Pride Month, and a very cool desk setup."
             video_link="https://www.youtube.com/watch?v=jGN-eniKNP8"
             image_src={~p"/images/speaking/elixir_wizards_2022.jpg"}
             image_alt="Elixir Wizards podcast announcement featuring Meks McClure"
@@ -495,11 +539,11 @@ defmodule MeksDevWeb.PortfolioLive do
 
         <div class="grid md:grid-cols-2 gap-12 mb-12">
           <.project_card
-            title="Bookshelf"
-            description="Demo project for Phoenix LiveView and Tailwind conference talk."
+            title="The Bookshelf"
+            description="A virtual library of all the books you want to keep tabs on, those sneaky buggers tend to run off in search of adventure. Built as the demo for my ElixirConf EU 2024 talk on engaging your users with LiveView and Tailwind CSS."
             image_src={~p"/images/projects/bookshelf-screenshot.png"}
             image_alt="Bookshelf book management system screenshot"
-            tech_stack={["Elixir", "Phoenix", "LiveView"]}
+            tech_stack={["Elixir", "Phoenix", "LiveView", "Tailwind CSS"]}
             links={[
               {"GitHub", "https://github.com/meksquest/bookshelf"},
               {"Live", "https://bookshelf-meks.fly.dev/"}
@@ -559,10 +603,10 @@ defmodule MeksDevWeb.PortfolioLive do
   attr :conf, :string, default: ""
   attr :title, :string, default: ""
   attr :location, :string, default: ""
+  attr :abstract, :string, required: true
   attr :video_link, :string, default: ""
   attr :slides_link, :string, default: ""
   attr :announcement_link, :string, default: ""
-  attr :coming_soon?, :boolean, default: false
   attr :image_src, :string, default: ""
   attr :image_alt, :string, default: ""
 
@@ -578,6 +622,7 @@ defmodule MeksDevWeb.PortfolioLive do
             <span class="text-sm">📍</span>
             {@location}
           </p>
+          <p class="text-journal-gray leading-relaxed mb-4">{@abstract}</p>
           <div class="flex flex-wrap gap-2 sm:gap-3">
             <.styled_link :if={@video_link != ""} href={@video_link} class="text-sm">
               📹 Video
