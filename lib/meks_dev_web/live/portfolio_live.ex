@@ -1,9 +1,18 @@
 defmodule MeksDevWeb.PortfolioLive do
   use MeksDevWeb, :live_view
 
+  @page_description "Meks McClure (they/them) is a software engineer, technical speaker, and artist, " <>
+                      "dancing between ink and sparkles, crafting spells with intention."
+
   def mount(_params, _session, socket) do
     {:ok,
-     assign(socket, active_section: "hero", mobile_menu_open: false, dino_speech_visible: false)}
+     assign(socket,
+       page_title: "Meks McClure · meks.quest",
+       page_description: @page_description,
+       active_section: "hero",
+       mobile_menu_open: false,
+       dino_speech_visible: false
+     )}
   end
 
   def handle_event("navigate_to_section", %{"section" => section}, socket) do
@@ -300,9 +309,12 @@ defmodule MeksDevWeb.PortfolioLive do
         <h1 class="handwritten-bold text-7xl md:text-9xl text-journal-charcoal mb-8 text-write">
           meks.quest
         </h1>
-        <h2 class="text-3xl md:text-4xl text-journal-charcoal mb-8 text-write">
-          (they/them)
+        <h2 class="text-3xl md:text-4xl text-journal-charcoal mb-3 text-write">
+          Meks McClure <span class="whitespace-nowrap">(they/them)</span>
         </h2>
+        <p class="text-lg md:text-xl text-journal-charcoal mb-8 text-write">
+          Software engineer · Technical speaker · Artist
+        </p>
         <p class="text-xl md:text-2xl text-journal-charcoal max-w-2xl mx-auto leading-relaxed text-write mb-8">
           Artist-engineer dancing between ink and sparkles, crafting spells with intention.
         </p>

@@ -12,6 +12,23 @@ defmodule MeksDevWeb.PortfolioLiveTest do
     end
   end
 
+  test "introduces Meks by name, pronouns, and role", %{document: document} do
+    hero = document |> Floki.find("#hero") |> Floki.text()
+
+    assert hero =~ "Meks McClure"
+    assert hero =~ "(they/them)"
+    assert hero =~ "Software engineer · Technical speaker · Artist"
+  end
+
+  test "describes the page for search results and link previews", %{document: document} do
+    assert document |> Floki.find("title") |> Floki.text() =~ "Meks McClure"
+
+    for selector <- [~s(meta[name="description"]), ~s(meta[property="og:description"])] do
+      assert [description] = document |> Floki.find(selector) |> Floki.attribute("content")
+      assert description =~ "software engineer"
+    end
+  end
+
   test "links to both recordings of The Roots of Resiliency", %{document: document} do
     links = document |> Floki.find("#speaking a") |> Floki.attribute("href")
 
