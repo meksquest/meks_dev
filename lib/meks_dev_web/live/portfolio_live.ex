@@ -365,8 +365,8 @@ defmodule MeksDevWeb.PortfolioLive do
               web applications that help people work with complex equipment. I
               enjoy untangling ambiguous requirements, sketching interfaces,
               and building and testing the systems behind them. My roots are in
-              Elixir, Phoenix, and LiveView, and I also work with JavaScript,
-              TypeScript, React, and React Native.
+              Elixir, Phoenix, and LiveView, and I also have experience with
+              JavaScript, TypeScript, React, and React Native.
             </p>
             <p class="text-journal-gray leading-relaxed mb-4">
               I’ve spoken across the US and Europe about user experience, data
