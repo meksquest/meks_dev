@@ -316,7 +316,7 @@ defmodule MeksDevWeb.PortfolioLive do
         <h2 class="text-3xl md:text-4xl text-journal-charcoal mb-3 text-write">
           Meks McClure <span class="whitespace-nowrap">(they/them)</span>
         </h2>
-        <p class="text-lg md:text-xl text-journal-charcoal mb-8 text-write">
+        <p class="text-base sm:text-lg md:text-xl text-journal-charcoal mb-8 text-write">
           Software engineer · Technical speaker · Artist
         </p>
         <p class="text-xl md:text-2xl text-journal-charcoal max-w-2xl mx-auto leading-relaxed text-write mb-8">
@@ -330,7 +330,7 @@ defmodule MeksDevWeb.PortfolioLive do
           <.contact_link href="https://github.com/meksquest" icon="🐙" text="GitHub" />
         </div>
       </div>
-      <.crow_sprite class="absolute z-0 opacity-40 -bottom-16 right-0 md:right-28 lg:right-56 lg:bottom-0 lg:opacity-80 w-32 md:w-56 lg:w-72" />
+      <.crow_sprite class="absolute z-0 opacity-40 -bottom-16 right-0 md:right-28 lg:right-56 lg:bottom-0 lg:opacity-80 w-32 md:w-56 2xl:w-72" />
     </section>
     """
   end
