@@ -13,7 +13,7 @@
 
 <a href="https://www.linkedin.com/in/petter-bostr%C3%B6m-a72ba788/" class="mt-2 text-left text-sm text-gray-500 text-blue-600 hover:text-blue-700 underline underline-offset-2">Photo Credit to Petter Boström</a>
 
-I recently attended the [Goatmire Elixir Conf](https://goatmire.com/) and one of the standout talks for me was [Saša Jurić's](https://www.linkedin.com/in/sasajuric/) ["Tell Me a Story"](https://goatmire.com/talk/tell-me-a-story). It was an incredible presentation that combined theatrical storytelling with practical technical advice. Saša performed parts of his talk in character, turning technical topics into a compelling narrative that was part comedy, part tragedy, and fully packed with useful insights I've started implementing myself. The recording will eventually be released online for viewing. I highly recommend that people watch it, and I'll endeavor to add a link to it here when it becomes available*.
+I recently attended the [Goatmire Elixir Conf](https://goatmire.com/) and one of the standout talks for me was [Saša Jurić's](https://www.linkedin.com/in/sasajuric/) "Tell Me a Story". It was an incredible presentation that combined theatrical storytelling with practical technical advice. Saša performed parts of his talk in character, turning technical topics into a compelling narrative that was part comedy, part tragedy, and fully packed with useful insights I've started implementing myself. The recording will eventually be released online for viewing. I highly recommend that people watch it, and I'll endeavor to add a link to it here when it becomes available*.
 
 \* The [video recording](https://youtu.be/GOrKfCs-mr0) from Goatmire is now live!
 

@@ -422,8 +422,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Code BEAM Europe Nov 5-6, 2025"
             title="The Roots of Resiliency"
             location="Berlin, Germany"
-            announcement_link=""
-            coming_soon?={true}
+            video_link="https://www.youtube.com/watch?v=dPG9PpM7nT0"
             image_src={~p"/images/speaking/code_beam_europe_2025.jpeg"}
             image_alt="Code BEAM Europe 2025 speaker announcement featuring Meks McClure"
           />
@@ -432,8 +431,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Goatmire Sept 10-12, 2025"
             title="The Roots of Resiliency"
             location="Varberg, Sweden"
-            announcement_link="https://goatmire.com/talk/resiliency-on-designing-adaptable-code-and-becoming-a-flexible-engineer"
-            coming_soon?={true}
+            video_link="https://goatmire.bold.video/v/ywzpw"
           />
 
           <.speaking_card
@@ -562,7 +560,6 @@ defmodule MeksDevWeb.PortfolioLive do
   attr :video_link, :string, default: ""
   attr :slides_link, :string, default: ""
   attr :announcement_link, :string, default: ""
-  attr :coming_soon?, :boolean, default: false
   attr :image_src, :string, default: ""
   attr :image_alt, :string, default: ""
 
