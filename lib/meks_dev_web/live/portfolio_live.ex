@@ -444,6 +444,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Code BEAM Europe Nov 5-6, 2025"
             title="The Roots of Resiliency"
             location="Berlin, Germany"
+            abstract="How rebuilding the same multi-step form again and again became a lesson in resilience: treating rework as growth, deleting code boldly, and drawing strength from community."
             video_link="https://www.youtube.com/watch?v=dPG9PpM7nT0"
             image_src={~p"/images/speaking/code_beam_europe_2025.jpeg"}
             image_alt="Code BEAM Europe 2025 speaker announcement featuring Meks McClure"
@@ -453,6 +454,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Goatmire Sept 10-12, 2025"
             title="The Roots of Resiliency"
             location="Varberg, Sweden"
+            abstract="What to do when the requirements change on a feature you were proud of, and how to bend without breaking the next time they shift."
             video_link="https://goatmire.bold.video/v/ywzpw"
           />
 
@@ -460,6 +462,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf EU 2025"
             title="LT: Resilient Code, Resilient Engineer: Lessons from Changing Requirements"
             location="Krakow, Poland"
+            abstract="A lightning talk on what changing requirements can teach us about writing adaptable code and becoming more resilient engineers."
             video_link="https://www.youtube.com/watch?v=n2RQtPyCJt8"
           />
 
@@ -467,6 +470,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf EU 2024"
             title="The Bookshelf: Engage Your Users with LiveView and Tailwind CSS"
             location="Lisbon, Portugal"
+            abstract="What Tailwind CSS is, why it works so well with LiveView, and how to grow a simple table into an interface people enjoy using."
             video_link="https://www.youtube.com/watch?v=lGfVYDyIY5c"
             slides_link="https://github.com/MMcClure11/bookshelf/files/15010688/The.Bookshelf.-.Meks.McClure.pdf"
             image_src={~p"/images/speaking/elixir_conf_eu_2024.jpg"}
@@ -477,6 +481,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf US 2023"
             title="SVG Island: Building your own charts in LiveView"
             location="Orlando, Florida, USA"
+            abstract="How two GridPoint engineers built interactive, customer-facing charts from hand-rolled SVGs and LiveView, with no custom JavaScript."
             video_link="https://www.youtube.com/watch?v=YDYF8oAC2nE"
             image_src={~p"/images/speaking/elixir_conf_us_2023.jpg"}
             image_alt="ElixirConf US 2023 speaker announcement featuring Meks McClure"
@@ -486,6 +491,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="ElixirConf US 2022"
             title="How to Grow Your Own Juniors: A Guide to Mentoring in an Elixir Environment"
             location="Aurora, Colorado, USA"
+            abstract="Two junior developers share how they learned Elixir and LiveView in their first development jobs, and how to structure mentorship from the first week through the first year."
             video_link="https://www.youtube.com/watch?v=NjFI46Yc2Sc"
             slides_link="https://speakerdeck.com/nkyllonen/how-to-grow-your-own-juniors-a-guide-to-mentoring-in-an-elixir-environment"
             image_src={~p"/images/speaking/elixir_conf_us_2022.jpg"}
@@ -496,6 +502,7 @@ defmodule MeksDevWeb.PortfolioLive do
             conf="Elixir Wizards 2022"
             title="Meks McClure on Communication, Diversity, & Ergonomics"
             location="Remote"
+            abstract="A podcast conversation about coming to software from biology and philosophy, communicating well at work, Pride Month, and a very cool desk setup."
             video_link="https://www.youtube.com/watch?v=jGN-eniKNP8"
             image_src={~p"/images/speaking/elixir_wizards_2022.jpg"}
             image_alt="Elixir Wizards podcast announcement featuring Meks McClure"
@@ -579,6 +586,7 @@ defmodule MeksDevWeb.PortfolioLive do
   attr :conf, :string, default: ""
   attr :title, :string, default: ""
   attr :location, :string, default: ""
+  attr :abstract, :string, required: true
   attr :video_link, :string, default: ""
   attr :slides_link, :string, default: ""
   attr :announcement_link, :string, default: ""
@@ -597,6 +605,7 @@ defmodule MeksDevWeb.PortfolioLive do
             <span class="text-sm">📍</span>
             {@location}
           </p>
+          <p class="text-journal-gray leading-relaxed mb-4">{@abstract}</p>
           <div class="flex flex-wrap gap-2 sm:gap-3">
             <.styled_link :if={@video_link != ""} href={@video_link} class="text-sm">
               📹 Video
