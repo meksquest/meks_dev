@@ -72,3 +72,6 @@ config :phoenix_live_view,
   enable_expensive_runtime_checks: true
 
 config :meks_dev, base_url: "http://localhost:4000"
+
+# Show unpublished drafts alongside posts.
+config :meks_dev, posts_glob: "priv/{posts,drafts}/**/*.md"

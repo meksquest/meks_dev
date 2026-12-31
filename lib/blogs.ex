@@ -1,9 +1,12 @@
 defmodule MeksDev.Blogs do
   alias MeksDev.Blog.Post
 
+  # In development this also includes priv/drafts.
+  @posts_glob Application.compile_env(:meks_dev, :posts_glob, "priv/posts/**/*.md")
+
   use NimblePublisher,
     build: Post,
-    from: Application.app_dir(:meks_dev, "priv/posts/**/*.md"),
+    from: Application.app_dir(:meks_dev, @posts_glob),
     as: :posts,
     highlighters: []
 

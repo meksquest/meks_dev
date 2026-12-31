@@ -35,3 +35,7 @@ meks_dev-*.tar
 npm-debug.log
 /assets/node_modules/
 
+# Drafts stay on your machine: this repository is public.
+/priv/drafts/
+/priv/static/images/drafts/
+
