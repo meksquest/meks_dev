@@ -9,7 +9,7 @@
 }
 ---
 
-![Goatmire](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/z87j4h0uin8v9zgs26wo.png)
+![Goatmire](/images/posts/the-theatre-of-pull-requests-and-code-review/z87j4h0uin8v9zgs26wo.png)
 
 <a href="https://www.linkedin.com/in/petter-bostr%C3%B6m-a72ba788/" class="mt-2 text-left text-sm text-gray-500 text-blue-600 hover:text-blue-700 underline underline-offset-2">Photo Credit to Petter Boström</a>
 
@@ -17,7 +17,7 @@ I recently attended the [Goatmire Elixir Conf](https://goatmire.com/) and one of
 
 \* The [video recording](https://youtu.be/GOrKfCs-mr0) from Goatmire is now live!
 
-![Sasa Juric](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/8xfruldbkakxrl1d1ib6.png)
+![Sasa Juric](/images/posts/the-theatre-of-pull-requests-and-code-review/8xfruldbkakxrl1d1ib6.png)
 
 <a href="https://www.linkedin.com/in/petter-bostr%C3%B6m-a72ba788/" class="mt-2 text-left text-sm text-gray-500 text-blue-600 hover:text-blue-700 underline underline-offset-2">Photo Credit to Petter Boström</a>
 
@@ -43,7 +43,7 @@ A key part of having a reviewable PR is writing commits that tell a story. Prese
 
 After a toast to the demo gods, Saša demonstrated writing story-telling commits with a live coding example, creating a PR that was part of a larger feature. His [example PR](https://github.com/sasa1977/hamlet/pull/3) adds just 152 lines of code, removes 2 lines, but uses 13 thoughtful commits.
 
-![image of commit messages](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/93ugurtvcfo9dp4njj8c.png)
+![image of commit messages](/images/posts/the-theatre-of-pull-requests-and-code-review/93ugurtvcfo9dp4njj8c.png)
 
 While some developers might understand those 152 lines from the final diff alone, I couldn't confidently approve it without the commit story.
 

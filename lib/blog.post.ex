@@ -5,10 +5,8 @@ defmodule MeksDev.Blog.Post do
   def build(filename, attrs, body) do
     base_url = Application.fetch_env!(:meks_dev, :base_url)
 
-    html =
-      body
-      |> MDEx.to_html!(render: [unsafe: true])
-      |> String.replace(~r/src="\//, ~s(src="#{base_url}/))
+    # NimblePublisher has already converted the Markdown to HTML.
+    html = String.replace(body, ~r/src="\//, ~s(src="#{base_url}/))
 
     struct!(
       __MODULE__,
